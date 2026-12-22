@@ -1,13 +1,13 @@
 ---
-import Temel from '../layouts/Temel.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<Temel baslik="Sayfa bulunamadı | Arif Pehlivan">
-  <div class="ic">
+<BaseLayout title="Sayfa bulunamadı | Arif Pehlivan">
+  <div class="container">
     <h1>Bu sayfa yok</h1>
     <p>Adres değişmiş ya da yanlış yazılmış olabilir. <a href="/">Ana sayfaya dön</a>.</p>
   </div>
-</Temel>
+</BaseLayout>
 <style>
-  .ic { padding-block: 5rem 8rem; }
+  .container { padding-block: 5rem 8rem; }
   h1 { font-size: clamp(3rem, 8vw, 6rem); }
 </style>

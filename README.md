@@ -1,6 +1,6 @@
 # arifpehlivan.com
 
-[Astro](https://astro.build) ile yapılmış kişisel site.
+Personal site built with [Astro](https://astro.build).
 
 ```bash
 npm install
@@ -8,8 +8,8 @@ npm run dev     # http://localhost:4321
 npm run build   # dist/
 ```
 
-- Metinler (Türkçe, İngilizce, Almanca): `src/data/icerik.ts`
-- Liman çizimi ve konteynerler: `src/components/Liman.astro`
+- Copy (Turkish, English, German): `src/data/content.ts`
+- Harbour scene and containers: `src/components/Harbor.astro`
 
-Ana dala her push, `.github/workflows/yayinla.yml` ile siteyi yayınlar.
-Bunun için GitHub'da Settings > Pages > Source ayarı "GitHub Actions" olmalı.
+Every push to `master` deploys the site through `.github/workflows/deploy.yml`.
+This needs Settings > Pages > Source set to "GitHub Actions" on GitHub.

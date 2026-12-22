@@ -1,19 +1,19 @@
-# Bağımlılıklar
+# Dependencies
 node_modules/
 
-# Astro'nun ürettiği dosyalar
+# Astro output
 dist/
 .astro/
 
-# Gizli bilgiler
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Loglar
+# Logs
 *.log
 
-# İşletim sistemi ve editör
+# OS and editor
 .DS_Store
 Thumbs.db
 .idea/

@@ -1,0 +1,43 @@
+---
+// Decorative cargo ship that sails across as the page scrolls.
+const cargo = [
+  [62, 30, '--data'], [98, 30, '--search'], [134, 30, '--code'], [170, 30, '--data'],
+  [62, 12, '--code'], [98, 12, '--cloud'], [170, 12, '--frontend'],
+] as const;
+---
+<div class="sea" aria-hidden="true">
+  <svg class="ship" viewBox="0 0 260 92">
+    <path class="bridge" d="M18 48V6H50V48Z" /><path d="M24 14H44M24 24H44" />
+    {cargo.map(([x, y, color]) => <rect x={x} y={y} width="36" height="18" style={`fill:var(${color})`} />)}
+    <path class="hull" d="M4 48H256L236 92H18Z" />
+  </svg>
+  <svg class="waves" width="100%" height="26"><defs><pattern id="waves" width="64" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V8Q16 22 32 8T64 8V26Z" /></pattern></defs><rect width="100%" height="26" fill="url(#waves)" /></svg>
+</div>
+<style>
+  .sea { position: relative; height: 118px; overflow: clip; }
+  .ship { position: absolute; bottom: 4px; left: 55%; width: 260px; stroke: var(--ink); stroke-width: 2.5; will-change: transform; }
+  .bridge { fill: #fff; }
+  .hull { fill: var(--sky); }
+  .waves { position: absolute; left: 0; bottom: -1px; display: block; }
+  .waves path { fill: var(--page); }
+</style>
+<script>
+  // The ship follows the scroll position and stays put under reduced motion.
+  const sea = document.querySelector<HTMLElement>('.sea')!;
+  const ship = sea.querySelector<SVGElement>('.ship')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let queued = false;
+    const move = () => {
+      queued = false;
+      const rect = sea.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height)));
+      const x = -160 + progress * (rect.width + 160);
+      ship.style.left = '0';
+      ship.style.transform = `translateX(${x.toFixed(1)}px)`;
+    };
+    const requestMove = () => { if (!queued) { queued = true; requestAnimationFrame(move); } };
+    addEventListener('scroll', requestMove, { passive: true });
+    addEventListener('resize', requestMove);
+    move();
+  }
+</script>

@@ -1,0 +1,89 @@
+---
+// Harbour scene: a stack of containers and a crane.
+interface Props { label: string; craneLabel: string }
+const { label, craneLabel } = Astro.props;
+const WIDTH = 200;
+const HEIGHT = 84;
+const containers = [
+  { name: 'PostgreSQL', x: 40, y: 516, width: WIDTH, kind: 'data' },
+  { name: 'MongoDB', x: 244, y: 516, width: WIDTH, kind: 'data' },
+  { name: 'MySQL', x: 448, y: 516, width: WIDTH, kind: 'data' },
+  { name: 'Elasticsearch', x: 40, y: 429, width: WIDTH * 2 + 4, kind: 'search' },
+  { name: 'JavaScript', x: 448, y: 429, width: WIDTH, kind: 'code' },
+  { name: 'Node.js', x: 244, y: 342, width: WIDTH, kind: 'code' },
+  { name: 'Java', x: 448, y: 342, width: WIDTH, kind: 'code' },
+  { name: 'Spring Boot', x: 448, y: 255, width: WIDTH, kind: 'code' },
+];
+const hanging = { name: 'AWS', x: 40, y: 212, width: WIDTH, kind: 'cloud' };
+const ridges = (width: number) => Array.from({ length: Math.floor((width - 24) / 11) }, (_, i) => 15 + i * 11);
+const truss = Array.from({ length: 60 }, (_, i) => `L${20 + i * 24} ${i % 2 ? 112 : 136}`).join('');
+---
+<svg viewBox="0 100 720 500" role="group" aria-label={label}>
+  <defs><clipPath id="cable"><rect x="0" y="148" width="720" height="470" /></clipPath></defs>
+  <g class="steel">
+    <path d="M684 136V600M712 136V600M684 300L712 240M684 420L712 360M684 540L712 480" />
+    <path d={`M20 112H1460M20 136H1460M20 112V136M20 136${truss}`} />
+  </g>
+  {containers.map((c, i) => (
+    <g transform={`translate(${c.x} ${c.y})`} class={c.kind}><g class="drop" style={`--i:${i}`}>
+      <rect class="box" x="1.5" y="1.5" width={c.width - 3} height={HEIGHT - 3} />
+      <path class="ridges" d={ridges(c.width).map((x) => `M${x} 9V${HEIGHT - 9}`).join('')} />
+      <text x={c.width / 2} y="56">{c.name}</text>
+    </g></g>
+  ))}
+  <g clip-path="url(#cable)">
+    <g id="load" class={hanging.kind} role="button" tabindex="0" aria-label={craneLabel} aria-pressed="false">
+      <g transform="translate(140 148)"><g class="swing"><g transform={`translate(${hanging.x - 140} ${hanging.y - 148})`}>
+        <path class="cable" d="M62 -420V-22M138 -420V-22M62 -22L12 -6M138 -22L188 -6" />
+        <rect class="carrier" x="4" y="-14" width={hanging.width - 8} height="14" />
+        <rect class="box" x="1.5" y="1.5" width={hanging.width - 3} height={HEIGHT - 3} />
+        <path class="ridges" d={ridges(hanging.width).map((x) => `M${x} 9V${HEIGHT - 9}`).join('')} />
+        <text x={hanging.width / 2} y="56">{hanging.name}</text>
+      </g></g></g>
+    </g>
+  </g>
+  <rect class="carrier" x="84" y="132" width="112" height="18" />
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .steel path { fill: none; stroke: var(--steel); stroke-width: 4; stroke-linejoin: round; }
+  .carrier { fill: var(--steel); }
+  .cable { fill: none; stroke: var(--steel); stroke-width: 3; }
+  svg { --steel: light-dark(#17201f, #a9c6c6); }
+  .box { stroke: var(--ink); stroke-width: 3; }
+  .ridges { fill: none; stroke: #000; stroke-opacity: .17; stroke-width: 4; }
+  text { font: 850 42px/1 var(--font-condensed); fill: #fff; text-anchor: middle; }
+  .code .box { fill: var(--code); }
+  .data .box { fill: var(--data); }
+  .cloud .box { fill: var(--cloud); }
+  .search .box { fill: var(--search); }
+  .search text { fill: var(--ink); }
+  .search .ridges { stroke-opacity: .09; }
+  #load { cursor: pointer; outline: none; transition: transform 1.1s cubic-bezier(.45, 0, .3, 1); animation: lower 1s 1.3s cubic-bezier(.3, 0, .2, 1) backwards; }
+  #load[aria-pressed='true'] { transform: translateY(130px); }
+  #load:focus-visible .box { stroke: #fff; stroke-width: 6; }
+  @keyframes lower { from { transform: translateY(-190px); } }
+  /* On load the containers drop in, then the crane lowers AWS. */
+  .drop { animation: drop .6s calc(var(--i) * .12s) backwards; }
+  @keyframes drop {
+    0% { transform: translateY(-600px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    68% { transform: none; animation-timing-function: ease-out; }
+    82% { transform: translateY(-9px); animation-timing-function: ease-in; }
+    100% { transform: none; }
+  }
+  .swing { transform-origin: 0 0; animation: swing 3.2s 2.2s ease-in-out; }
+  @keyframes swing {
+    15% { transform: rotate(3.5deg); }
+    38% { transform: rotate(-2.6deg); }
+    60% { transform: rotate(1.6deg); }
+    80% { transform: rotate(-.7deg); }
+  }
+</style>
+<script>
+  const load = document.getElementById('load')!;
+  const toggle = () => load.setAttribute('aria-pressed', String(load.getAttribute('aria-pressed') !== 'true'));
+  load.addEventListener('click', toggle);
+  load.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+</script>

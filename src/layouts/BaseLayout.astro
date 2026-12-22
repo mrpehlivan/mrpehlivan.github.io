@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/global.css';
+import { content, languages, type Lang } from '../data/content';
+interface Props { lang?: Lang; title: string; description?: string; translated?: boolean }
+const { lang = 'tr', title, description, translated = false } = Astro.props;
+const { menu } = content[lang];
+const home = languages.find((language) => language.code === lang)!.url;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {translated && languages.map((language) => <link rel="alternate" hreflang={language.code} href={new URL(language.url, Astro.site).href} />)}
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />}
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f5963" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a class="brand" href={home}>Arif Pehlivan</a>
+        <a class="career" href={`${home}#career`}>{menu.career}</a>
+        <a class="contact" href={`${home}#contact`}>{menu.contact}</a>
+        <span class="languages">
+          {languages.map((language) => (
+            <a href={language.url} lang={language.code} hreflang={language.code} aria-label={language.name} aria-current={language.code === lang ? 'page' : undefined}>{language.code.toUpperCase()}</a>
+          ))}
+        </span>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+<style>
+  header { background: var(--sky); }
+  nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); padding-block: .75rem; }
+  nav a { text-decoration: none; padding-block: .6rem; }
+  nav a:hover { text-decoration: underline; }
+  .brand { margin-right: auto; font: 850 1.75rem/1 var(--font-condensed); }
+  .languages { display: flex; gap: .9rem; }
+  .languages [aria-current] { font-weight: 750; text-decoration: underline; text-decoration-thickness: .14em; }
+  @media (max-width: 30rem) { .career { display: none; } }
+</style>

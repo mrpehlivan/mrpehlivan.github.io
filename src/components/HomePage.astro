@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Harbor from './Harbor.astro';
+import CargoShip from './CargoShip.astro';
+import { content, email, profiles, type Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+---
+<BaseLayout lang={lang} title={t.title} description={t.description} translated>
+  <section class="hero">
+    <div class="container">
+      <div class="intro">
+        <h1>{t.headline}</h1>
+        <p>{t.intro}</p>
+      </div>
+      <div class="scene"><Harbor label={t.sceneLabel} craneLabel={t.craneLabel} /></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <h2>{t.about[0].split(/(?<=\.) /).map((sentence) => <span>{sentence} </span>)}</h2>
+      <div>{t.about.slice(1).map((p) => <p>{p}</p>)}</div>
+    </div>
+    <CargoShip />
+  </section>
+
+  <section class="container career" id="career">
+    <h2>{t.careerTitle}</h2>
+    <ol>
+      {t.jobs.map((job) => (
+        <li>
+          <span>{job.period}</span>
+          <h3>{job.company}</h3>
+          <p>{job.summary}</p>
+          <span class="city">{job.city}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container stack">
+    <h2>{t.stackTitle}</h2>
+    <dl>
+      {t.stack.map((layer) => (
+        <div>
+          <dt>{layer.name}</dt>
+          {layer.items.map((item) => <dd class={layer.kind}>{item}</dd>)}
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <h2>{t.contactTitle}</h2>
+      <p>{t.spokenLanguages}</p>
+      <ul>
+        <li><a class="button" href={`mailto:${email}`}>{t.emailMe}</a></li>
+        {profiles.map((profile) => <li><a href={profile.url} rel="me">{profile.name}</a></li>)}
+      </ul>
+    </div>
+  </footer>
+</BaseLayout>
+<style>
+  .hero { background: var(--sky); border-bottom: 18px solid var(--ink); overflow: clip; }
+  .hero .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .intro { align-self: center; padding-block: 2rem 3rem; }
+  h1 { font-size: clamp(4rem, 9vw, 8rem); line-height: .9; letter-spacing: -.01em; }
+  .intro p { text-wrap: pretty; font-size: 1.25rem; line-height: 1.45; max-width: 30em; margin: 1.5rem 0 0; }
+  footer .button { background: var(--ink); color: #fff; padding: .7rem 1.4rem; text-decoration: none; font-weight: 650; }
+  footer .button:hover { background: var(--code); }
+  .scene { padding-top: 1rem; }
+
+  .about { background: var(--water); color: #fff; }
+  .about .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3.5rem, 8vw, 6.5rem) 2rem; }
+  .about h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+  .about h2 span { display: block; }
+  .about p { margin: 0; font-size: 1.3rem; line-height: 1.5; max-width: 34em; }
+  .about p + p { margin-top: 1em; }
+
+  .career { padding-block: clamp(3.5rem, 8vw, 6.5rem) 0; }
+  ol { list-style: none; padding: 0; margin: 2.25rem 0 0; border-bottom: 2px solid var(--rule); }
+  ol li { display: grid; grid-template-columns: 10rem minmax(0, 4fr) minmax(0, 6fr) 6rem; gap: 0 1rem; align-items: baseline; padding-block: .9rem; border-top: 2px solid var(--rule); }
+  h3 { font-size: 1.9rem; }
+  ol p { margin: 0; }
+  .city { text-align: right; }
+  .stack { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+  dl { margin: 2.25rem 0 0; }
+  dl div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .9rem; border-top: 2px solid var(--rule); }
+  dl div:last-child { border-bottom: 2px solid var(--rule); }
+  dt { flex: 0 0 11rem; font-weight: 650; }
+  dd { margin: 0; padding: .5rem 1.1rem .4rem; font: 800 1.75rem/1.1 var(--font-condensed); color: #fff; border: 2px solid var(--ink); }
+  dd.code { background: var(--code); }
+  dd.data { background: var(--data); }
+  dd.cloud { background: var(--cloud); }
+  dd.search { background: var(--search); color: var(--ink); }
+  dd.vibe { background: #ffc933; color: var(--ink); }
+  dd.frontend { background: var(--frontend); color: var(--ink); }
+
+  footer { background: var(--sky); }
+  footer .container { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  footer p { margin: .75rem 0 0; font-size: 1.25rem; }
+  footer ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; padding: 0; margin: 2rem 0 0; }
+  footer li a { display: inline-block; padding-block: .6rem; }
+
+  @media (max-width: 52rem) {
+    .hero .container, .about .container { grid-template-columns: minmax(0, 1fr); }
+    .intro { padding-block: 1.25rem 0; }
+    .intro p { font-size: 1.125rem; margin-top: 1rem; }
+    dt { flex-basis: 100%; }
+    ol li { grid-template-columns: minmax(0, 1fr) auto; }
+    ol li > span:first-child { order: 1; }
+    .city { order: 2; }
+    h3 { order: 3; grid-column: 1 / -1; margin-top: .3rem; }
+    ol p { order: 4; grid-column: 1 / -1; }
+  }
+</style>

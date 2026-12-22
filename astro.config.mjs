@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://arifpehlivan.com',
   integrations: [sitemap()],
-  // Eski Hugo sitesinin adresleri ana sayfaya gelsin.
+  // Send URLs from the old Hugo site to the home page.
   redirects: {
     '/about': '/',
     '/tr': '/',
