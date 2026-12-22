@@ -1,0 +1,88 @@
+---
+// Liman sahnesi: konteyner yığını ve vinç.
+interface Props { sahne: string; vinc: string }
+const { sahne, vinc } = Astro.props;
+const G = 200, Y = 84;
+const yigin = [
+  { ad: 'PostgreSQL', x: 40, y: 516, g: G, renk: 'veri' },
+  { ad: 'MongoDB', x: 244, y: 516, g: G, renk: 'veri' },
+  { ad: 'MySQL', x: 448, y: 516, g: G, renk: 'veri' },
+  { ad: 'Elasticsearch', x: 40, y: 429, g: G * 2 + 4, renk: 'arama' },
+  { ad: 'JavaScript', x: 448, y: 429, g: G, renk: 'kod' },
+  { ad: 'Node.js', x: 244, y: 342, g: G, renk: 'kod' },
+  { ad: 'Java', x: 448, y: 342, g: G, renk: 'kod' },
+  { ad: 'Spring Boot', x: 448, y: 255, g: G, renk: 'kod' },
+];
+const asili = { ad: 'AWS', x: 40, y: 212, g: G, renk: 'bulut' };
+const oluk = (g: number) => Array.from({ length: Math.floor((g - 24) / 11) }, (_, i) => 15 + i * 11);
+const makas = Array.from({ length: 60 }, (_, i) => `L${20 + i * 24} ${i % 2 ? 112 : 136}`).join('');
+---
+<svg viewBox="0 100 720 500" role="group" aria-label={sahne}>
+  <defs><clipPath id="kablo"><rect x="0" y="148" width="720" height="470" /></clipPath></defs>
+  <g class="celik">
+    <path d="M684 136V600M712 136V600M684 300L712 240M684 420L712 360M684 540L712 480" />
+    <path d={`M20 112H1460M20 136H1460M20 112V136M20 136${makas}`} />
+  </g>
+  {yigin.map((k, i) => (
+    <g transform={`translate(${k.x} ${k.y})`} class={k.renk}><g class="dus" style={`--i:${i}`}>
+      <rect class="kasa" x="1.5" y="1.5" width={k.g - 3} height={Y - 3} />
+      <path class="oluk" d={oluk(k.g).map((x) => `M${x} 9V${Y - 9}`).join('')} />
+      <text x={k.g / 2} y="56">{k.ad}</text>
+    </g></g>
+  ))}
+  <g clip-path="url(#kablo)">
+    <g id="yuk" class={asili.renk} role="button" tabindex="0" aria-label={vinc} aria-pressed="false">
+      <g transform="translate(140 148)"><g class="salla"><g transform={`translate(${asili.x - 140} ${asili.y - 148})`}>
+        <path class="kablo" d="M62 -420V-22M138 -420V-22M62 -22L12 -6M138 -22L188 -6" />
+        <rect class="tasiyici" x="4" y="-14" width={asili.g - 8} height="14" />
+        <rect class="kasa" x="1.5" y="1.5" width={asili.g - 3} height={Y - 3} />
+        <path class="oluk" d={oluk(asili.g).map((x) => `M${x} 9V${Y - 9}`).join('')} />
+        <text x={asili.g / 2} y="56">{asili.ad}</text>
+      </g></g></g>
+    </g>
+  </g>
+  <rect class="tasiyici" x="84" y="132" width="112" height="18" />
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .celik path { fill: none; stroke: var(--celik); stroke-width: 4; stroke-linejoin: round; }
+  .tasiyici { fill: var(--celik); }
+  .kablo { fill: none; stroke: var(--celik); stroke-width: 3; }
+  svg { --celik: light-dark(#17201f, #a9c6c6); }
+  .kasa { stroke: var(--murekkep); stroke-width: 3; }
+  .oluk { fill: none; stroke: #000; stroke-opacity: .17; stroke-width: 4; }
+  text { font: 850 42px/1 var(--dar); fill: #fff; text-anchor: middle; }
+  .kod .kasa { fill: var(--kod); }
+  .veri .kasa { fill: var(--veri); }
+  .bulut .kasa { fill: var(--bulut); }
+  .arama .kasa { fill: var(--arama); }
+  .arama text { fill: var(--murekkep); }
+  .arama .oluk { stroke-opacity: .09; }
+  #yuk { cursor: pointer; outline: none; transition: transform 1.1s cubic-bezier(.45, 0, .3, 1); animation: in 1s 1.3s cubic-bezier(.3, 0, .2, 1) backwards; }
+  #yuk[aria-pressed='true'] { transform: translateY(130px); }
+  #yuk:focus-visible .kasa { stroke: #fff; stroke-width: 6; }
+  @keyframes in { from { transform: translateY(-190px); } }
+  /* Açılış: konteynerler iner, vinç AWS'yi sarkıtır. */
+  .dus { animation: dus .6s calc(var(--i) * .12s) backwards; }
+  @keyframes dus {
+    0% { transform: translateY(-600px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    68% { transform: none; animation-timing-function: ease-out; }
+    82% { transform: translateY(-9px); animation-timing-function: ease-in; }
+    100% { transform: none; }
+  }
+  .salla { transform-origin: 0 0; animation: salla 3.2s 2.2s ease-in-out; }
+  @keyframes salla {
+    15% { transform: rotate(3.5deg); }
+    38% { transform: rotate(-2.6deg); }
+    60% { transform: rotate(1.6deg); }
+    80% { transform: rotate(-.7deg); }
+  }
+</style>
+<script>
+  const yuk = document.getElementById('yuk')!;
+  const degistir = () => yuk.setAttribute('aria-pressed', String(yuk.getAttribute('aria-pressed') !== 'true'));
+  yuk.addEventListener('click', degistir);
+  yuk.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); degistir(); }
+  });
+</script>

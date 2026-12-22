@@ -1,0 +1,120 @@
+---
+import Temel from '../layouts/Temel.astro';
+import Liman from './Liman.astro';
+import Gemi from './Gemi.astro';
+import { icerik, eposta, hesaplar, type Dil } from '../data/icerik';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = icerik[dil];
+---
+<Temel dil={dil} baslik={m.baslik} aciklama={m.aciklama} ceviri>
+  <section class="liman">
+    <div class="ic">
+      <div class="soz">
+        <h1>{m.h1}</h1>
+        <p>{m.giris}</p>
+      </div>
+      <div class="sahne"><Liman sahne={m.sahne} vinc={m.vinc} /></div>
+    </div>
+  </section>
+
+  <section class="su">
+    <div class="ic">
+      <h2>{m.hakkimda[0].split(/(?<=\.) /).map((c) => <span>{c} </span>)}</h2>
+      <div>{m.hakkimda.slice(1).map((p) => <p>{p}</p>)}</div>
+    </div>
+    <Gemi />
+  </section>
+
+  <section class="ic kariyer" id="kariyer">
+    <h2>{m.kariyer}</h2>
+    <ol>
+      {m.isler.map((i) => (
+        <li>
+          <span>{i.yil}</span>
+          <h3>{i.yer}</h3>
+          <p>{i.ne}</p>
+          <span class="sehir">{i.sehir}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="ic teknoloji">
+    <h2>{m.teknoloji}</h2>
+    <dl>
+      {m.katmanlar.map((k) => (
+        <div>
+          <dt>{k.ad}</dt>
+          {k.neler.map((n) => <dd class={k.renk}>{n}</dd>)}
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <footer id="iletisim">
+    <div class="ic">
+      <h2>{m.iletisim}</h2>
+      <p>{m.diller}</p>
+      <ul>
+        <li><a class="dugme" href={`mailto:${eposta}`}>{m.yaz}</a></li>
+        {hesaplar.map((h) => <li><a href={h.url} rel="me">{h.ad}</a></li>)}
+      </ul>
+    </div>
+  </footer>
+</Temel>
+<style>
+  .liman { background: var(--gok); border-bottom: 18px solid var(--murekkep); overflow: clip; }
+  .liman .ic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .soz { align-self: center; padding-block: 2rem 3rem; }
+  h1 { font-size: clamp(4rem, 9vw, 8rem); line-height: .9; letter-spacing: -.01em; }
+  .soz p { text-wrap: pretty; font-size: 1.25rem; line-height: 1.45; max-width: 30em; margin: 1.5rem 0 0; }
+  footer .dugme { background: var(--murekkep); color: #fff; padding: .7rem 1.4rem; text-decoration: none; font-weight: 650; }
+  footer .dugme:hover { background: var(--kod); }
+  .sahne { padding-top: 1rem; }
+
+  .su { background: var(--su); color: #fff; }
+  .su .ic { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3.5rem, 8vw, 6.5rem) 2rem; }
+  .su h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+  .su h2 span { display: block; }
+  .su p { margin: 0; font-size: 1.3rem; line-height: 1.5; max-width: 34em; }
+  .su p + p { margin-top: 1em; }
+
+  .kariyer { padding-block: clamp(3.5rem, 8vw, 6.5rem) 0; }
+  ol { list-style: none; padding: 0; margin: 2.25rem 0 0; border-bottom: 2px solid var(--cizgi); }
+  ol li { display: grid; grid-template-columns: 10rem minmax(0, 4fr) minmax(0, 6fr) 6rem; gap: 0 1rem; align-items: baseline; padding-block: .9rem; border-top: 2px solid var(--cizgi); }
+  h3 { font-size: 1.9rem; }
+  ol p { margin: 0; }
+  .sehir { text-align: right; }
+  .teknoloji { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+  dl { margin: 2.25rem 0 0; }
+  dl div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .9rem; border-top: 2px solid var(--cizgi); }
+  dl div:last-child { border-bottom: 2px solid var(--cizgi); }
+  dt { flex: 0 0 11rem; font-weight: 650; }
+  dd { margin: 0; padding: .5rem 1.1rem .4rem; font: 800 1.75rem/1.1 var(--dar); color: #fff; border: 2px solid var(--murekkep); }
+  dd.kod { background: var(--kod); }
+  dd.veri { background: var(--veri); }
+  dd.bulut { background: var(--bulut); }
+  dd.arama { background: var(--arama); color: var(--murekkep); }
+  dd.vibe { background: #ffc933; color: var(--murekkep); }
+  dd.arayuz { background: var(--arayuz); color: var(--murekkep); }
+
+  footer { background: var(--gok); }
+  footer .ic { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  footer p { margin: .75rem 0 0; font-size: 1.25rem; }
+  footer ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; padding: 0; margin: 2rem 0 0; }
+  footer li a { display: inline-block; padding-block: .6rem; }
+
+  @media (max-width: 52rem) {
+    .liman .ic, .su .ic { grid-template-columns: minmax(0, 1fr); }
+    .soz { padding-block: 1.25rem 0; }
+    .soz p { font-size: 1.125rem; margin-top: 1rem; }
+    dt { flex-basis: 100%; }
+    ol li { grid-template-columns: minmax(0, 1fr) auto; }
+    ol li > span:first-child { order: 1; }
+    .sehir { order: 2; }
+    h3 { order: 3; grid-column: 1 / -1; margin-top: .3rem; }
+    ol p { order: 4; grid-column: 1 / -1; }
+  }
+</style>

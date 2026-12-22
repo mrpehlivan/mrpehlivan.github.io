@@ -1,0 +1,20 @@
+# Bağımlılıklar
+node_modules/
+
+# Astro'nun ürettiği dosyalar
+dist/
+.astro/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Loglar
+*.log
+
+# İşletim sistemi ve editör
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

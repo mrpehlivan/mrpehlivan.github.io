@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/genel.css';
+import { icerik, diller, type Dil } from '../data/icerik';
+interface Props { dil?: Dil; baslik: string; aciklama?: string; ceviri?: boolean }
+const { dil = 'tr', baslik, aciklama, ceviri = false } = Astro.props;
+const { menu } = icerik[dil];
+const kok = diller.find((d) => d.kod === dil)!.url;
+const adres = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    {aciklama && <meta name="description" content={aciklama} />}
+    <link rel="canonical" href={adres} />
+    {ceviri && diller.map((d) => <link rel="alternate" hreflang={d.kod} href={new URL(d.url, Astro.site).href} />)}
+    {ceviri && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />}
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={baslik} />
+    {aciklama && <meta property="og:description" content={aciklama} />}
+    <meta property="og:url" content={adres} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f5963" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <header>
+      <nav class="ic">
+        <a class="ad" href={kok}>Arif Pehlivan</a>
+        <a class="is" href={`${kok}#kariyer`}>{menu.is}</a>
+        <a class="iletisim" href={`${kok}#iletisim`}>{menu.iletisim}</a>
+        <span class="diller">
+          {diller.map((d) => (
+            <a href={d.url} lang={d.kod} hreflang={d.kod} aria-label={d.ad} aria-current={d.kod === dil ? 'page' : undefined}>{d.kod.toUpperCase()}</a>
+          ))}
+        </span>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+<style>
+  header { background: var(--gok); }
+  nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); padding-block: .75rem; }
+  nav a { text-decoration: none; padding-block: .6rem; }
+  nav a:hover { text-decoration: underline; }
+  .ad { margin-right: auto; font: 850 1.75rem/1 var(--dar); }
+  .diller { display: flex; gap: .9rem; }
+  .diller [aria-current] { font-weight: 750; text-decoration: underline; text-decoration-thickness: .14em; }
+  @media (max-width: 30rem) { .is { display: none; } }
+</style>
