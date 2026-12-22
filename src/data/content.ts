@@ -38,8 +38,8 @@ export const content = {
       { period: '2018–2019', company: 'Allianz Türkiye', city: 'İstanbul', summary: 'Sigorta sistemleri için web servisleri.' },
       { period: '2017–2018', company: 'emlakjet.com', city: 'İstanbul', summary: 'Emlak pazaryeri, frontend ve backend.' },
       { period: '2016–2017', company: 'Finartz', city: 'İstanbul', summary: 'Online cüzdanlar ve ödemeler.' },
-      { period: '2015–2016', company: 'Etcbase', city: '', summary: 'Bankalar için hukuki takip.' },
-      { period: '2014–2015', company: 'Datassist', city: 'İstanbul', summary: 'İnsan kaynakları yazılımı. İlk durak.' },
+      { period: '2015–2016', company: 'Etcbase', city: 'İstanbul', summary: 'Bankalar için hukuki takip.' },
+      { period: '2013–2015', company: 'Datassist', city: 'İstanbul', summary: 'İnsan kaynakları yazılımı. İlk durak.' },
     ],
     stackTitle: 'Yükte ne var',
     stack: [
@@ -74,8 +74,8 @@ export const content = {
       { period: '2018–2019', company: 'Allianz Türkiye', city: 'Istanbul', summary: 'Web services for insurance systems.' },
       { period: '2017–2018', company: 'emlakjet.com', city: 'Istanbul', summary: 'A property marketplace, frontend and backend.' },
       { period: '2016–2017', company: 'Finartz', city: 'Istanbul', summary: 'Online wallets and payments.' },
-      { period: '2015–2016', company: 'Etcbase', city: '', summary: 'Legal case tracking for banks.' },
-      { period: '2014–2015', company: 'Datassist', city: 'Istanbul', summary: 'HR software. First stop.' },
+      { period: '2015–2016', company: 'Etcbase', city: 'Istanbul', summary: 'Legal case tracking for banks.' },
+      { period: '2013–2015', company: 'Datassist', city: 'Istanbul', summary: 'HR software. First stop.' },
     ],
     stackTitle: 'What’s on board',
     stack: [
@@ -111,8 +111,8 @@ export const content = {
       { period: '2018–2019', company: 'Allianz Türkiye', city: 'Istanbul', summary: 'Webservices für Versicherungssysteme.' },
       { period: '2017–2018', company: 'emlakjet.com', city: 'Istanbul', summary: 'Ein Immobilienmarktplatz, Frontend und Backend.' },
       { period: '2016–2017', company: 'Finartz', city: 'Istanbul', summary: 'Online-Wallets und Zahlungen.' },
-      { period: '2015–2016', company: 'Etcbase', city: '', summary: 'Software für Rechtsverfahren von Banken.' },
-      { period: '2014–2015', company: 'Datassist', city: 'Istanbul', summary: 'HR-Software. Der erste Halt.' },
+      { period: '2015–2016', company: 'Etcbase', city: 'Istanbul', summary: 'Software für Rechtsverfahren von Banken.' },
+      { period: '2013–2015', company: 'Datassist', city: 'Istanbul', summary: 'HR-Software. Der erste Halt.' },
     ],
     stackTitle: 'Was an Bord ist',
     stack: [
