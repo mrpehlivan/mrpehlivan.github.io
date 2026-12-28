@@ -7,7 +7,6 @@ export default defineConfig({
   // Send URLs from the old Hugo site to the home page.
   redirects: {
     '/about': '/',
-    '/tr': '/',
     '/page/2': '/',
     '/posts': '/',
     '/posts/page/2': '/',

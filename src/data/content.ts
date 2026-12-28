@@ -2,8 +2,8 @@
 export type Lang = 'tr' | 'en' | 'de';
 
 export const languages = [
-  { code: 'tr', name: 'Türkçe', url: '/' },
-  { code: 'en', name: 'English', url: '/en/' },
+  { code: 'tr', name: 'Türkçe', url: '/tr/' },
+  { code: 'en', name: 'English', url: '/' },
   { code: 'de', name: 'Deutsch', url: '/de/' },
 ] as const;
 
